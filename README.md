@@ -1,6 +1,6 @@
 # monitoring platform for GTA VI community activity
 
-Course project idea--
+project idea:
 
 A program, 
 
