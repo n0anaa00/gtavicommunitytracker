@@ -46,5 +46,23 @@ services:
       - "55555:55555"
     restart: unless-stopped
 
+  mqtt-to-kuksa:
+    build:
+      context: .
+      dockerfile: src/kuksa/Dockerfile
+    container_name: gta6-mqtt-to-kuksa
+    depends_on:
+      mosquitto:
+        condition: service_started
+      kuksa:
+        condition: service_started
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      KUKSA_HOST: kuksa
+      KUKSA_PORT: "55555" 
+
+
 volumes:
    mosquitto-data:
